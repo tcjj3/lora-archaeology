@@ -15,8 +15,11 @@ jobs:
       - name: Compile Python sources
         run: python -m compileall -q scripts experiments archive/versions
       - name: Validate JSON
-        run: python - <<'PY'
-          import json, pathlib
+        run: |
+          python - <<'PY'
+          import json
+          import pathlib
+
           for p in pathlib.Path('.').rglob('*.json'):
               json.loads(p.read_text(encoding='utf-8'))
               print('OK', p)
