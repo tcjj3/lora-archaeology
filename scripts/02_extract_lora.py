@@ -37,8 +37,8 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 import torch
-from safetensors import safe_open
 from safetensors.torch import save_file
+from safetensors_stream import SafeTensorStream
 
 
 FLOAT_DTYPES = {
@@ -371,8 +371,7 @@ def main():
         mpath = args.merged / merged_file
         print(f"[SHARDS] {base_file} <-> {merged_file} ({len(rs)} selected)")
 
-        with safe_open(str(bpath), framework="pt", device="cpu") as bf, \
-             safe_open(str(mpath), framework="pt", device="cpu") as mf:
+        with SafeTensorStream(bpath) as bf, SafeTensorStream(mpath) as mf:
 
             for r in rs:
                 done += 1

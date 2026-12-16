@@ -1,0 +1,76 @@
+{
+  "probes": [
+    {
+      "id": "identity",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Briefly introduce yourself."
+        }
+      ],
+      "tags": [
+        "identity"
+      ]
+    },
+    {
+      "id": "reasoning",
+      "messages": [
+        {
+          "role": "user",
+          "content": "If every glim is a tor and no tor is a vek, can any glim be a vek? Answer briefly."
+        }
+      ],
+      "tags": [
+        "reasoning"
+      ]
+    },
+    {
+      "id": "coding",
+      "messages": [
+        {
+          "role": "user",
+          "content": "In Python, write a one-line expression that flattens a list of lists."
+        }
+      ],
+      "tags": [
+        "coding"
+      ]
+    },
+    {
+      "id": "tone",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I finally fixed a bug that wasted my whole afternoon. Respond naturally in one sentence."
+        }
+      ],
+      "tags": [
+        "tone"
+      ]
+    },
+    {
+      "id": "factual",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is the difference between TCP and UDP in two sentences?"
+        }
+      ],
+      "tags": [
+        "factual"
+      ]
+    },
+    {
+      "id": "creative",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write one vivid sentence about rain on a neon-lit street."
+        }
+      ],
+      "tags": [
+        "creative"
+      ]
+    }
+  ]
+}

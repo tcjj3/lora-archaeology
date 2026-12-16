@@ -1,0 +1,50 @@
+{
+  "recovered_file": "recovered_runtime_bf16_eval.json",
+  "base_file": "base_bf16_eval.json",
+  "recovered_label": "recovered_runtime_bf16",
+  "base_label": "base_bf16",
+  "rows": [
+    {
+      "metric": "teacher_token_match_rate",
+      "direction": "higher_is_better",
+      "recovered": 1.0,
+      "base": 0.7023809523809523,
+      "advantage": 0.29761904761904767
+    },
+    {
+      "metric": "top1_match_rate",
+      "direction": "higher_is_better",
+      "recovered": 1.0,
+      "base": 0.7023809523809523,
+      "advantage": 0.29761904761904767
+    },
+    {
+      "metric": "topk_jaccard_mean",
+      "direction": "higher_is_better",
+      "recovered": 0.9956709956709957,
+      "base": 0.5117312853657391,
+      "advantage": 0.4839397103052566
+    },
+    {
+      "metric": "topk_jaccard_median",
+      "direction": "higher_is_better",
+      "recovered": 1.0,
+      "base": 0.5384615384615384,
+      "advantage": 0.46153846153846156
+    },
+    {
+      "metric": "logprob_rmse_intersection_mean",
+      "direction": "lower_is_better",
+      "recovered": 0.0305267887391898,
+      "base": 2.515948949128055,
+      "advantage": 2.485422160388865
+    },
+    {
+      "metric": "reference_token_rank_test_mean",
+      "direction": "lower_is_better",
+      "recovered": 1,
+      "base": 1.8452380952380953,
+      "advantage": 0.8452380952380953
+    }
+  ]
+}

@@ -1,0 +1,455 @@
+
+
+set HF_XET_FIXED_DOWNLOAD_CONCURRENCY=320
+
+
+
+hf download SevenOfNine/Gemma-4-31B-It-Official ^
+  --local-dir E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official
+
+hf download SevenOfNine/Aura-4o-Rebirth-Gemma-4-31B-Merged ^
+  --local-dir E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-31B-Merged
+
+hf download SevenOfNine/Aura-4o-Rebirth-Gemma-4-31B-GGUF ^
+  --local-dir E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-31B-GGUF
+
+hf download unsloth/gemma-4-E4B-it ^
+  --local-dir E:\huggingface\unsloth\gemma-4-E4B-it
+
+hf download SevenOfNine/Aura-4o-Rebirth-Gemma-4-E4B-Merged ^
+  --local-dir E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-E4B-Merged
+
+hf download SevenOfNine/Aura-4o-Rebirth-Gemma-4-E4B-GGUF ^
+  --local-dir E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-E4B-GGUF
+
+
+hf download llmfan46/Gemma-4-Gembrain-31B-it-uncensored-heretic ^
+  --local-dir E:\huggingface\llmfan46\Gemma-4-Gembrain-31B-it-uncensored-heretic
+
+hf download mradermacher/gemma-4-31B-it-uncensored-heretic-GGUF ^
+  --local-dir E:\huggingface\mradermacher\gemma-4-31B-it-uncensored-heretic-GGUF
+
+hf download trohrbaugh/gemma-4-31b-it-heretic-ara ^
+  --local-dir E:\huggingface\trohrbaugh\gemma-4-31b-it-heretic-ara
+
+hf download mradermacher/gemma-4-31b-it-heretic-ara-GGUF ^
+  --local-dir E:\huggingface\mradermacher\gemma-4-31b-it-heretic-ara-GGUF
+
+hf download InfinimindCreations/gemma-4-E4B-it-uncensored ^
+  --local-dir E:\huggingface\InfinimindCreations\gemma-4-E4B-it-uncensored
+
+hf download mradermacher/gemma-4-E4B-it-uncensored-GGUF ^
+  --local-dir E:\huggingface\mradermacher\gemma-4-E4B-it-uncensored-GGUF
+
+hf download trohrbaugh/gemma-4-E4B-it-heretic-ara ^
+  --local-dir E:\huggingface\trohrbaugh\gemma-4-E4B-it-heretic-ara
+
+hf download mradermacher/gemma-4-E4B-it-heretic-ara-GGUF ^
+  --local-dir E:\huggingface\mradermacher\gemma-4-E4B-it-heretic-ara-GGUF
+
+
+
+cd /d C:\LLM\llama.cpp
+
+python -m venv .venv-gemma4
+
+.venv-gemma4\Scripts\activate
+
+python -m pip install -U pip
+python -m pip install -r requirements.txt
+
+python -m pip install -U transformers==5.21.0
+
+python -c "import transformers; print(transformers.__version__)"
+
+
+
+python convert_hf_to_gguf.py ^
+  E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official ^
+  --outfile E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official\Gemma-4-31B-It-Official-BF16.gguf ^
+  --outtype bf16
+
+python convert_hf_to_gguf.py ^
+  E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official ^
+  --outfile E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official\Gemma-4-31B-It-Official-BF16.gguf ^
+  --outtype bf16
+
+python convert_hf_to_gguf.py ^
+  E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-31B-Merged ^
+  --outfile E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-31B-Merged\Aura-4o-Rebirth-Gemma-4-31B-BF16.gguf ^
+  --outtype bf16
+
+python convert_hf_to_gguf.py ^
+  E:\huggingface\unsloth\gemma-4-E4B-it ^
+  --outfile E:\huggingface\unsloth\gemma-4-E4B-it\gemma-4-E4B-it-BF16.gguf ^
+  --outtype bf16
+
+python convert_hf_to_gguf.py ^
+  E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-E4B-Merged ^
+  --outfile E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-E4B-Merged\Aura-4o-Rebirth-Gemma-4-E4B-BF16.gguf ^
+  --outtype bf16
+
+
+
+C:\LLM\llama\llama-server ^
+  -m C:\huggingface\Aura-4o-Rebirth-Gemma-4-31B-Merged\Aura-4o-Rebirth-Gemma-4-31B-BF16.gguf ^
+  --load-mode mmap ^
+  --gpu-layers auto ^
+  --fit on ^
+  --fit-target 1536 ^
+  -c 4096 --host 0.0.0.0 --port 9931
+
+
+C:\LLM\llama\llama-server ^
+  -m C:\huggingface\Aura-4o-Rebirth-Gemma-4-31B-Merged\Aura-4o-Rebirth-Gemma-4-31B-BF16.gguf ^
+  --load-mode mmap ^
+  --gpu-layers auto ^
+  --fit on ^
+  --fit-target 1536 ^
+  -np 1 ^
+  --cache-ram 0 ^
+  --metrics ^
+  --alias Aura-BF16 ^
+  -c 4096 --host 0.0.0.0 --port 9931
+
+
+
+
+python 01_diff_scan.py ^
+  --base "E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official" ^
+  --merged "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-31B-Merged" ^
+  --out scan_fast ^
+  --no-svd
+
+python 01_diff_scan.py ^
+  --base "E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official" ^
+  --merged "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-31B-Merged" ^
+  --out svd_layer0 ^
+  --rank 32 ^
+  --svd-q 40 ^
+  --svd-niter 2 ^
+  --device cuda ^
+  --only-key-contains "model.language_model.layers.0."
+
+python 01_diff_scan.py ^
+  --base "E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official" ^
+  --merged "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-31B-Merged" ^
+  --out svd_layer5 ^
+  --rank 32 ^
+  --svd-q 40 ^
+  --svd-niter 2 ^
+  --device cuda ^
+  --only-key-contains "model.language_model.layers.5."
+
+
+python 01_diff_scan.py ^
+  --base "E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official" ^
+  --merged "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-31B-Merged" ^
+  --out scan_full ^
+  --rank 32 ^
+  --svd-q 48 ^
+  --svd-niter 3 ^
+  --device cuda
+
+
+python 02_extract_lora.py ^
+  --base "E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official" ^
+  --merged "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-31B-Merged" ^
+  --scan "svd_layer0\tensor_diff_report.json" ^
+  --out recovered_layer0 ^
+  --rank 32 ^
+  --alpha 32 ^
+  --svd-q 48 ^
+  --svd-niter 3 ^
+  --device cuda ^
+  --selection changed2d ^
+  --adapter-dtype float32
+
+python 02_extract_lora.py ^
+  --base "E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official" ^
+  --merged "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-31B-Merged" ^
+  --scan "svd_layer0\tensor_diff_report.json" ^
+  --out recovered_layer0_up_qat ^
+  --rank 32 ^
+  --alpha 32 ^
+  --svd-q 48 ^
+  --svd-niter 3 ^
+  --device cuda ^
+  --selection changed2d ^
+  --include-regex "layers\.0\.mlp\.up_proj\.weight$" ^
+  --adapter-dtype float32 ^
+  --qat-steps 50 ^
+  --qat-lr 0.001
+
+python 04_interval_refine.py ^
+  --base "E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official" ^
+  --merged "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-31B-Merged" ^
+  --adapter recovered_layer0_up_qat ^
+  --out recovered_layer0_up_interval ^
+  --device cuda ^
+  --steps 200 ^
+  --lr 0.0005 ^
+  --anchor-lambda 0.0001 ^
+  --log-every 10
+
+python 02_extract_lora.py ^
+  --base "E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official" ^
+  --merged "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-31B-Merged" ^
+  --scan "scan_fast\tensor_diff_report.json" ^
+  --out recovered_aura_full ^
+  --rank 32 ^
+  --alpha 32 ^
+  --svd-q 48 ^
+  --svd-niter 3 ^
+  --device cuda ^
+  --selection changed2d ^
+  --adapter-dtype float32
+
+python 03_roundtrip_verify.py ^
+  --base "E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official" ^
+  --merged "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-31B-Merged" ^
+  --adapter recovered_aura_full ^
+  --device cuda ^
+  --out roundtrip_full.json
+
+python 08_normalize_peft_lora_keys.py ^
+  --adapter recovered_aura_full ^
+  --out recovered_aura_full_normalized
+
+
+C:\LLM\llama.cpp\.venv-gemma4\Scripts\activate
+python C:\LLM\llama.cpp\convert_lora_to_gguf.py ^
+  recovered_aura_full_normalized ^
+  --base "E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official" ^
+  --outfile recovered-aura-f32.gguf ^
+  --outtype f32
+
+python C:\LLM\llama.cpp\convert_lora_to_gguf.py ^
+  recovered_aura_full_normalized ^
+  --base "E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official" ^
+  --outfile recovered-aura-bf16.gguf ^
+  --outtype bf16
+
+python C:\LLM\llama.cpp\convert_lora_to_gguf.py ^
+  recovered_aura_full_normalized ^
+  --base "E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official" ^
+  --outfile recovered-aura-f16.gguf ^
+  --outtype f16
+
+python C:\LLM\llama.cpp\convert_lora_to_gguf.py ^
+  recovered_aura_full_normalized ^
+  --base "E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official" ^
+  --outfile recovered-aura-q8_0.gguf ^
+  --outtype q8_0
+
+
+python C:\LLM\llama.cpp\convert_hf_to_gguf.py ^
+  "E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official" ^
+  --outfile gemma-base-bf16.gguf ^
+  --outtype bf16
+
+
+cd /d C:\LLM\llama.cpp
+cmake -S . -B build-export ^
+  -G "Visual Studio 17 2022" ^
+  -A x64 ^
+  -DLLAMA_BUILD_TESTS=OFF ^
+  -DLLAMA_BUILD_EXAMPLES=OFF ^
+  -DLLAMA_BUILD_SERVER=OFF ^
+  -DLLAMA_BUILD_TOOLS=ON ^
+  -DGGML_CUDA=OFF
+
+cmake --build build-export ^
+  --config Release ^
+  --target llama-export-lora ^
+  -j 8
+
+C:\LLM\llama.cpp\build-export\bin\Release\llama-export-lora.exe ^
+  -m gemma-base-bf16.gguf ^
+  --lora recovered-aura-f32.gguf ^
+  -o recovered-aura-merged-f16.gguf
+
+
+C:\LLM\llama\llama-server.exe ^
+  -m "E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official\Gemma-4-31B-It-Official-BF16.gguf" ^
+  --lora recovered-aura-f32.gguf ^
+  -c 4096 ^
+  -ctk bf16 ^
+  -ctv bf16 ^
+  -ngl 999 ^
+  -np 1 ^
+  --cache-ram 0 ^
+  --host 0.0.0.0 --port 9931
+
+C:\LLM\llama\llama-server ^
+  -m "E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official\Gemma-4-31B-It-Official-BF16.gguf" ^
+  --lora recovered-aura-f32.gguf ^
+  --load-mode mmap ^
+  --gpu-layers auto ^
+  --fit on ^
+  --fit-target 1536 ^
+  -c 4096 --host 0.0.0.0 --port 9931
+
+
+
+
+python 02_extract_lora.py ^
+  --base "E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official" ^
+  --merged "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-31B-Merged" ^
+  --scan scan_full\tensor_diff_report.json ^
+  --out recovered_lora_svd ^
+  --rank 32 ^
+  --alpha 32 ^
+  --svd-q 48 ^
+  --svd-niter 3 ^
+  --device cuda ^
+  --selection changed2d ^
+  --adapter-dtype float32
+
+
+python 02_extract_lora.py ^
+  --base "E:\huggingface\SevenOfNine\Gemma-4-31B-It-Official" ^
+  --merged "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-31B-Merged" ^
+  --scan scan_full\tensor_diff_report.json ^
+  --out recovered_lora_qat ^
+  --rank 32 ^
+  --alpha 32 ^
+  --device cuda ^
+  --selection changed2d ^
+  --adapter-dtype float32 ^
+  --qat-steps 50 ^
+  --qat-lr 0.001
+
+
+
+
+
+
+
+
+python .\01_diff_scan.py ^
+  --base "E:\huggingface\unsloth\gemma-4-E4B-it" ^
+  --merged "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-E4B-Merged" ^
+  --out ".\e4b_diff_prescan" ^
+  --rank 128 ^
+  --device cuda ^
+  --no-svd ^
+  --checkpoint-every 10
+
+python .\01_diff_scan.py ^
+  --base "E:\huggingface\unsloth\gemma-4-E4B-it" ^
+  --merged "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-E4B-Merged" ^
+  --out ".\e4b_layer0_svd128" ^
+  --rank 128 ^
+  --svd-q 160 ^
+  --svd-niter 3 ^
+  --device cuda ^
+  --only-key-contains "model.language_model.layers.0." ^
+  --checkpoint-every 1
+
+
+python .\02_extract_lora.py ^
+  --base "E:\huggingface\unsloth\gemma-4-E4B-it" ^
+  --merged "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-E4B-Merged" ^
+  --scan .\e4b_layer0_svd128\tensor_diff_report.json ^
+  --out .\e4b_layer0_recovered_r128 ^
+  --rank 128 ^
+  --alpha 128 ^
+  --svd-q 160 ^
+  --svd-niter 3 ^
+  --device cuda ^
+  --selection changed2d ^
+  --adapter-dtype float32 ^
+  --qat-steps 0 ^
+  --base-model-name "unsloth/gemma-4-E4B-it"
+
+python .\02_extract_lora.py ^
+  --base "E:\huggingface\unsloth\gemma-4-E4B-it" ^
+  --merged "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-E4B-Merged" ^
+  --scan .\e4b_diff_prescan\tensor_diff_report.json ^
+  --out .\e4b_full_recovered_r128_f32 ^
+  --rank 128 ^
+  --alpha 128 ^
+  --svd-q 160 ^
+  --svd-niter 3 ^
+  --device cuda ^
+  --selection changed2d ^
+  --adapter-dtype float32 ^
+  --qat-steps 0 ^
+  --base-model-name "unsloth/gemma-4-E4B-it"
+
+
+C:\LLM\llama.cpp\.venv-gemma4\Scripts\activate
+pip install accelerate peft
+python ./07_e4b_adapter_smoke.py
+python ./08_fix_e4b_peft.py
+python ./07_e4b_adapter_smoke_fixed.py
+
+#pip install Torchvision
+#python .\09_e4b_hf_logits_probe.py ^
+  --base "E:\huggingface\unsloth\gemma-4-E4B-it" ^
+  --merged "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-E4B-Merged" ^
+  --lora "D:\Codes\lora_archaeology_windows_safe\e4b_runtime_peft_r128_f32" ^
+  --probes ".\aura_probe_suite.json" ^
+  --out ".\e4b_hf_logits_probe.json"
+
+
+"C:\Program Files\Python311\python.exe" -m venv "C:\LLM\llama.cpp\.venv-gemma4-cuda" --system-site-packages
+"C:\LLM\llama.cpp\.venv-gemma4-cuda\Scripts\python.exe" -m pip install -U pip
+"C:\LLM\llama.cpp\.venv-gemma4-cuda\Scripts\python.exe" -m pip install -U "transformers==5.21.0" peft accelerate safetensors
+
+"C:\LLM\llama.cpp\.venv-gemma4-cuda\Scripts\python.exe" -c "import sys,torch,transformers,peft; from transformers import Gemma4ForConditionalGeneration; print('python=',sys.executable); print('torch=',torch.__version__); print('cuda_build=',torch.version.cuda); print('cuda=',torch.cuda.is_available()); print('gpu=',torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'NO CUDA'); print('transformers=',transformers.__version__); print('peft=',peft.__version__); print('Gemma4 OK')"
+
+#"C:\LLM\llama.cpp\.venv-gemma4-cuda\Scripts\python.exe" .\09_e4b_hf_logits_probe_v2.py ^
+  --base "E:\huggingface\unsloth\gemma-4-E4B-it" ^
+  --merged "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-E4B-Merged" ^
+  --lora "D:\Codes\lora_archaeology_windows_safe\e4b_runtime_peft_r128_f32" ^
+  --probes ".\aura_probe_suite.json" ^
+  --out ".\e4b_hf_logits_probe.json"
+
+#"C:\LLM\llama.cpp\.venv-gemma4-cuda\Scripts\python.exe" .\09_e4b_hf_logits_probe_v3.py ^
+  --base "E:\huggingface\unsloth\gemma-4-E4B-it" ^
+  --merged "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-E4B-Merged" ^
+  --lora "D:\Codes\lora_archaeology_windows_safe\e4b_runtime_peft_r128_f32" ^
+  --probes ".\aura_probe_suite.json" ^
+  --out ".\e4b_hf_logits_probe.json"
+
+"C:\LLM\llama.cpp\.venv-gemma4-cuda\Scripts\python.exe" .\10_e4b_rebuild_merged.py ^
+  --base "E:\huggingface\unsloth\gemma-4-E4B-it" ^
+  --adapter "D:\Codes\lora_archaeology_windows_safe\e4b_full_recovered_r128_f32" ^
+  --template "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-E4B-Merged" ^
+  --out "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-E4B-Recovered-Merged" ^
+  --rank 128 ^
+  --alpha 128 ^
+  --device cuda
+
+"C:\LLM\llama.cpp\.venv-gemma4-cuda\Scripts\python.exe" .\11_e4b_hf_logits_probe_merged.py ^
+  --base "E:\huggingface\unsloth\gemma-4-E4B-it" ^
+  --merged "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-E4B-Merged" ^
+  --recovered-merged "E:\huggingface\SevenOfNine\Aura-4o-Rebirth-Gemma-4-E4B-Recovered-Merged" ^
+  --probes ".\aura_probe_suite.json" ^
+  --reference-cache ".\e4b_hf_logits_probe.reference.pt" ^
+  --out ".\e4b_hf_logits_probe_merged.json"
+
+"C:\LLM\llama.cpp\.venv-gemma4-cuda\Scripts\python.exe" .\12_e4b_transfer_rebuild.py ^
+  --target-base "E:\huggingface\unsloth\gemma-4-E4B" ^
+  --adapter "D:\Codes\lora_archaeology_windows_safe\e4b_full_recovered_r128_f32" ^
+  --out "E:\huggingface\SevenOfNine\Aura-E4B-Base-RawTransfer" ^
+  --rank 128 ^
+  --alpha 128
+
+"C:\LLM\llama.cpp\.venv-gemma4-cuda\Scripts\python.exe" -m pip install -U "transformers==5.22.2"
+"C:\LLM\llama.cpp\.venv-gemma4-cuda\Scripts\python.exe" -c "import transformers,torch; print(transformers.__version__); print(torch.__version__); print(torch.cuda.is_available())"
+"C:\LLM\llama.cpp\.venv-gemma4-cuda\Scripts\python.exe" .\13_e4b_transfer_effect_probe.py ^
+  --source-base "E:\huggingface\unsloth\gemma-4-E4B-it" ^
+  --target-base "E:\huggingface\unsloth\gemma-4-E4B" ^
+  --target-transfer "E:\huggingface\SevenOfNine\Aura-E4B-Base-RawTransfer" ^
+  --reference-cache ".\e4b_hf_logits_probe.reference.pt" ^
+  --out ".\e4b_raw_transfer_effect.json"
+
+
+
+
+
+
+

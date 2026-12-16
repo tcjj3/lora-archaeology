@@ -37,7 +37,7 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
 
 import torch
-from safetensors import safe_open
+from safetensors_stream import SafeTensorStream, read_weight_map
 
 
 FLOAT_DTYPES = {
@@ -88,42 +88,6 @@ class TensorRecord:
 
 def eprint(*args, **kwargs):
     print(*args, file=sys.stderr, **kwargs)
-
-
-def read_weight_map(model_dir: Path) -> Dict[str, str]:
-    """
-    Returns {tensor_key: safetensors_filename}.
-    Supports:
-      - model.safetensors.index.json
-      - any *.safetensors.index.json
-      - single / multiple safetensors without index by inspecting keys
-    """
-    model_dir = model_dir.resolve()
-
-    preferred = model_dir / "model.safetensors.index.json"
-    index_files = [preferred] if preferred.exists() else sorted(model_dir.glob("*.safetensors.index.json"))
-
-    if index_files:
-        idx_path = index_files[0]
-        with idx_path.open("r", encoding="utf-8") as f:
-            idx = json.load(f)
-        weight_map = idx.get("weight_map")
-        if not isinstance(weight_map, dict):
-            raise ValueError(f"{idx_path} has no valid weight_map")
-        return {k: str(v) for k, v in weight_map.items()}
-
-    safes = sorted(model_dir.glob("*.safetensors"))
-    if not safes:
-        raise FileNotFoundError(f"No safetensors files found in {model_dir}")
-
-    out: Dict[str, str] = {}
-    for sf in safes:
-        with safe_open(str(sf), framework="pt", device="cpu") as f:
-            for key in f.keys():
-                if key in out:
-                    raise ValueError(f"Duplicate tensor key {key} in {sf} and {out[key]}")
-                out[key] = sf.name
-    return out
 
 
 def group_keys_by_file_pair(
@@ -504,8 +468,7 @@ def main():
 
         print(f"[SHARDS] {base_file}  <->  {merged_file}  ({len(keys)} tensors)")
 
-        with safe_open(str(bpath), framework="pt", device="cpu") as bf, \
-             safe_open(str(mpath), framework="pt", device="cpu") as mf:
+        with SafeTensorStream(bpath) as bf, SafeTensorStream(mpath) as mf:
 
             for key in keys:
                 processed += 1

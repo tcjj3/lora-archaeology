@@ -1,0 +1,113 @@
+{
+  "source_archive": "lora_archaeology_windows_safe(1).zip",
+  "audit_note": "Canonical code paths were selected by comparing the supplied package with the related chat repair history. Large multi-megabyte traces are not duplicated in Git history.",
+  "public_cleanup": [
+    "02_extract_lora.py: default --base-model-name changed from the experiment-specific model id to 'unknown'; algorithm unchanged",
+    "05_prepare_llamacpp_lora.py: docstring made raw to avoid a Windows-path invalid-escape warning; behavior unchanged"
+  ],
+  "canonical_code": [
+    {
+      "source": "01_diff_scan.py",
+      "sha256": "89eea0e21b7a18d50d44e55da4f8816da23003c90a6e3c128cb627b3b0c130d2",
+      "path": "scripts/01_diff_scan.py"
+    },
+    {
+      "source": "02_extract_lora.py",
+      "sha256": "1a3e666e78aa2d36444cab1c4d849cf98369e16b2b94eb6726d18983e75227cd",
+      "path": "scripts/02_extract_lora.py"
+    },
+    {
+      "source": "03_roundtrip_verify.py",
+      "sha256": "2d0824c0b8c50eb290a1d650a3edde3c50b5378768da8f31d51d6e492432c948",
+      "path": "scripts/03_roundtrip_verify.py"
+    },
+    {
+      "source": "04_interval_refine.py",
+      "sha256": "329394380bde0b9b98431c836458aca7b8cf8300f5a260f6cb220cb612c42b18",
+      "path": "scripts/04_interval_refine.py"
+    },
+    {
+      "source": "05_prepare_llamacpp_lora.py",
+      "sha256": "c33f272f7fbf5caf3e5312721abd9cdd1dda500267393cfdc66c383ac552e7e2",
+      "path": "scripts/05_prepare_llamacpp_lora.py"
+    },
+    {
+      "source": "06_logits_probe_v7.py",
+      "sha256": "f8e9df3e6f3e9eefc53dffd5061f46f1289b83189b17e3215595eaee8eea2f17",
+      "path": "scripts/06_logits_probe.py"
+    },
+    {
+      "source": "07_compare_evals.py",
+      "sha256": "7bbe8b0bf2a48fbc75616788162d25a331e44c71707e0a214345e6a82b7d58f7",
+      "path": "scripts/07_compare_evals.py"
+    },
+    {
+      "source": "08_normalize_peft_lora_keys.py",
+      "sha256": "a9a116c41bd5fb9a42e369d954a699f59593e77d75c431cf3155b2e70bf5b273",
+      "path": "scripts/08_normalize_peft_lora_keys.py"
+    },
+    {
+      "source": "09_lora_dtype_ablation_report.py",
+      "sha256": "ba0be99f97a70bc620bf394a210461302d1f3da98ed09406ac6dcb25352e0f7e",
+      "path": "scripts/09_lora_dtype_ablation_report.py"
+    },
+    {
+      "source": "safetensors_stream.py",
+      "sha256": "c87ba41c85e92e5d5cf8c6833201c7b830f9b6d0f3676257d4f6fd002cf0edac",
+      "path": "scripts/safetensors_stream.py"
+    },
+    {
+      "source": "09_e4b_hf_logits_probe_v3.py",
+      "sha256": "4c97a5d986c7fd1f06ab32eae7884ff522e9eec800fd06c29da74ff2db55e10f",
+      "path": "experiments/e4b/09_e4b_hf_logits_probe.py"
+    },
+    {
+      "source": "10_e4b_rebuild_merged.py",
+      "sha256": "932002a7be870fe24d8a222f9e2faaa95250a053cbff8b363e7eb3185b860e04",
+      "path": "experiments/e4b/10_e4b_rebuild_merged.py"
+    },
+    {
+      "source": "11_e4b_hf_logits_probe_merged.py",
+      "sha256": "43fd3faac8454451af3421f3906cf3a75582bbfbbea88600b9b14bf09b72bffc",
+      "path": "experiments/e4b/11_e4b_hf_logits_probe_merged.py"
+    },
+    {
+      "source": "10_transfer_vector_compare_v2.py",
+      "sha256": "5b8288b0b0e6fde1d3fab37d005a5248bff0f88d98756684acb52170a2f8e387",
+      "path": "experiments/31b/transfer/10_transfer_vector_compare.py"
+    },
+    {
+      "source": "14_split_lora_by_layer_block.py",
+      "sha256": "65b9bf0cff15f213478a0a4166c0b72d5be10d6201bcd0acd92e284845b948e5",
+      "path": "experiments/31b/transfer/14_split_lora_by_layer_block.py"
+    }
+  ],
+  "selected_results": [
+    {
+      "source": "roundtrip_full.json",
+      "sha256": "fe81ff2bb297d6f14fba68a3164117b3fbf2566838ada5a0641b4ea9e4b777ce"
+    },
+    {
+      "source": "lora_dtype_ablation_report.json",
+      "sha256": "6a489cb60eb9c8e0efb570b931499dfe0192320d888ab7536922ba86947f2c0b"
+    },
+    {
+      "source": "runtime_bf16_vs_base.json",
+      "sha256": "0f6813f876597e135e7ce87ef60244779ae74a648b1c852f8782adde3c9114e8"
+    },
+    {
+      "source": "e4b_hf_logits_probe_merged.json",
+      "sha256": "b4f37fe4f98b5704d6922b4f63ec95890c186054f10789ad73911ba2ba37adcd"
+    },
+    {
+      "source": "e4b_raw_transfer_effect_fullvocab.json",
+      "sha256": "062d0ee82c3c38aa170a3da2fa1c450c640b7b8bfabc4a41c23215665abf6099"
+    }
+  ],
+  "omitted_large_trace_classes": [
+    "official/recovered per-state probability traces",
+    "transfer512 full-vocabulary traces",
+    "scale-sweep full-vocabulary traces",
+    "family-basis full-vocabulary traces"
+  ]
+}

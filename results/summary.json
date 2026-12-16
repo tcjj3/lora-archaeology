@@ -1,0 +1,115 @@
+{
+  "project": "LoRA Archaeology",
+  "source": "audited from supplied source package, command log, and related chat history",
+  "experiments": {
+    "31b": {
+      "lineage": {
+        "aligned_tensors": 1188,
+        "changed": 410,
+        "unchanged": 778
+      },
+      "recovery": {
+        "rank": 32,
+        "alpha": 32,
+        "modules": 410,
+        "lora_tensors": 820,
+        "roundtrip_exact_ratio": 0.871371,
+        "relative_fro_error": 0.00088571,
+        "max_abs_error": 0.0009765625
+      },
+      "dtype_ablation": {
+        "F32": {
+          "size_MiB": 934.1160888671875,
+          "top1": 1,
+          "teacher_token": 1,
+          "jaccard": 0.9956709956709957,
+          "rmse": 0.0305267887391898
+        },
+        "BF16": {
+          "size_MiB": 467.0848388671875,
+          "top1": 1,
+          "teacher_token": 1,
+          "jaccard": 0.9913419913419913,
+          "rmse": 0.03334860729138957
+        },
+        "F16": {
+          "size_MiB": 467.0848388671875,
+          "top1": 1,
+          "teacher_token": 1,
+          "jaccard": 0.9978354978354979,
+          "rmse": 0.03206916682528157
+        },
+        "Q8_0": {
+          "size_MiB": 248.1639404296875,
+          "top1": 1,
+          "teacher_token": 1,
+          "jaccard": 0.987012987012987,
+          "rmse": 0.04362543873997516
+        }
+      }
+    },
+    "e4b": {
+      "lineage": {
+        "common_tensors": 2130,
+        "changed_text_matrices": 294
+      },
+      "recovery": {
+        "rank": 128,
+        "alpha": 128,
+        "raw_modules": 294,
+        "raw_lora_tensors": 588,
+        "runtime_modules": 258,
+        "runtime_lora_tensors": 516
+      },
+      "offline_closure": {
+        "states": 84,
+        "base_rmse": 3.297607,
+        "recovered_rmse": 0.0896254,
+        "base_cosine": 0.9550283,
+        "recovered_cosine": 0.9999435,
+        "base_kl": 1.307699,
+        "recovered_kl": 0.000714841,
+        "base_top20_overlap": 0.606548,
+        "recovered_top20_overlap": 0.979762,
+        "base_argmax": 0.6667,
+        "recovered_argmax": 1
+      }
+    },
+    "transfer": {
+      "e4b_raw": {
+        "effect_cosine_mean": -0.05506,
+        "norm_ratio": 1.6444,
+        "residual_ratio": 2.0016,
+        "sign_agreement": 0.4782,
+        "argmax_agreement": 0.25
+      },
+      "31b_direct": {
+        "effect_cosine_mean": 0.383303,
+        "norm_ratio": 0.908752,
+        "residual_ratio": 1.07015,
+        "sign_agreement": 0.603809
+      },
+      "31b_central_diff_lambda_0.125": {
+        "effect_cosine_mean": 0.207444,
+        "median": 0.210867,
+        "norm_ratio": 0.854527,
+        "residual_ratio": 1.18815,
+        "sign_agreement": 0.56677
+      },
+      "family_fit": {
+        "q": -0.085914923,
+        "k": -0.156428483,
+        "v": 0.052831075,
+        "o": 0.025947411,
+        "up": 0.33844273,
+        "gate": 0.188641743,
+        "down": 0.040873861,
+        "replay_effect_cosine_mean": 0.3411,
+        "replay_norm_ratio": 0.2347,
+        "replay_residual": 0.9495,
+        "valid_states": "71/84"
+      },
+      "depth_block_status": "script prepared; no completed final result recovered"
+    }
+  }
+}

@@ -24,28 +24,7 @@ from pathlib import Path
 from typing import Dict, Tuple
 
 import torch
-from safetensors import safe_open
-
-
-def read_weight_map(model_dir: Path) -> Dict[str, str]:
-    idx = model_dir / "model.safetensors.index.json"
-    if idx.exists():
-        with idx.open("r", encoding="utf-8") as f:
-            return json.load(f)["weight_map"]
-
-    idxs = sorted(model_dir.glob("*.safetensors.index.json"))
-    if idxs:
-        with idxs[0].open("r", encoding="utf-8") as f:
-            return json.load(f)["weight_map"]
-
-    out = {}
-    for sf in sorted(model_dir.glob("*.safetensors")):
-        with safe_open(str(sf), framework="pt", device="cpu") as f:
-            for k in f.keys():
-                out[k] = sf.name
-    if not out:
-        raise FileNotFoundError(f"No safetensors in {model_dir}")
-    return out
+from safetensors_stream import SafeTensorStream, read_weight_map
 
 
 def weight_key_from_adapter_key(k: str):
@@ -78,7 +57,7 @@ def main():
     scale = alpha / rank
 
     pairs = defaultdict(dict)
-    with safe_open(str(args.adapter / "adapter_model.safetensors"), framework="pt", device="cpu") as af:
+    with SafeTensorStream(args.adapter / "adapter_model.safetensors") as af:
         for k in af.keys():
             parsed = weight_key_from_adapter_key(k)
             if parsed:
@@ -106,8 +85,7 @@ def main():
     dev = args.device if args.device.startswith("cuda") and torch.cuda.is_available() else "cpu"
 
     for (bfname, mfname), keys in sorted(groups.items()):
-        with safe_open(str(args.base / bfname), framework="pt", device="cpu") as bf, \
-             safe_open(str(args.merged / mfname), framework="pt", device="cpu") as mf:
+        with SafeTensorStream(args.base / bfname) as bf, SafeTensorStream(args.merged / mfname) as mf:
 
             for i, wk in enumerate(keys, 1):
                 base = bf.get_tensor(wk)
