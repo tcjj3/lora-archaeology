@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+
+# Local experiment outputs
+work/
+outputs/
+checkpoints/
+.cache/
+
+# Large model / adapter artifacts
+*.gguf
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Keep small, explicitly tracked result summaries under results/
+!results/*.json

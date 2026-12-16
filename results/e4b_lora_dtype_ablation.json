@@ -1,0 +1,53 @@
+{
+  "baseline": "F32",
+  "rows": [
+    {
+      "dtype": "F32",
+      "size_MiB": 934.1160888671875,
+      "size_vs_f32": 1.0,
+      "top1_match_rate": 1.0,
+      "teacher_token_match_rate": 1.0,
+      "topk_jaccard_mean": 0.9956709956709957,
+      "logprob_rmse_intersection_mean": 0.0305267887391898,
+      "rmse_vs_f32": 1.0,
+      "delta_top1_vs_f32": 0.0,
+      "delta_jaccard_vs_f32": 0.0
+    },
+    {
+      "dtype": "BF16",
+      "size_MiB": 467.0848388671875,
+      "size_vs_f32": 0.5000286842651712,
+      "top1_match_rate": 1.0,
+      "teacher_token_match_rate": 1.0,
+      "topk_jaccard_mean": 0.9913419913419913,
+      "logprob_rmse_intersection_mean": 0.03334860729138957,
+      "rmse_vs_f32": 1.0924374514564372,
+      "delta_top1_vs_f32": 0.0,
+      "delta_jaccard_vs_f32": -0.0043290043290044045
+    },
+    {
+      "dtype": "F16",
+      "size_MiB": 467.0848388671875,
+      "size_vs_f32": 0.5000286842651712,
+      "top1_match_rate": 1.0,
+      "teacher_token_match_rate": 1.0,
+      "topk_jaccard_mean": 0.9978354978354979,
+      "logprob_rmse_intersection_mean": 0.03206916682528157,
+      "rmse_vs_f32": 1.0505253958832457,
+      "delta_top1_vs_f32": 0.0,
+      "delta_jaccard_vs_f32": 0.0021645021645021467
+    },
+    {
+      "dtype": "Q8_0",
+      "size_MiB": 248.1639404296875,
+      "size_vs_f32": 0.2656671300144702,
+      "top1_match_rate": 1.0,
+      "teacher_token_match_rate": 1.0,
+      "topk_jaccard_mean": 0.987012987012987,
+      "logprob_rmse_intersection_mean": 0.04362543873997516,
+      "rmse_vs_f32": 1.4290870589990858,
+      "delta_top1_vs_f32": 0.0,
+      "delta_jaccard_vs_f32": -0.008658008658008698
+    }
+  ]
+}
