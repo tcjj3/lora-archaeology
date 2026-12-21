@@ -100,7 +100,7 @@ python convert_lora_to_gguf.py ^
 
 Repeat with `bf16`, `f16`, and `q8_0` for storage-dtype ablation.
 
-The historical Windows build of `llama-export-lora` used MSVC after a MinGW build path failed on the Windows API symbol `CreateFile2`.
+The historical Windows build of `llama-export-lora` used MSVC after a MinGW build path failed on the Windows API symbol `CreateFile2`. The preserved build commands, failure boundary, output path, and evidence limits are documented in [`llamacpp-windows-build-notes.md`](llamacpp-windows-build-notes.md).
 
 ## 8. Teacher-forced runtime test
 
