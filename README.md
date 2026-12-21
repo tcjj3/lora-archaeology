@@ -138,9 +138,10 @@ Start here:
 1. [`docs/principles.md`](docs/principles.md) — mathematical assumptions and what can/cannot be inferred.
 2. [`docs/reproduction-31b.md`](docs/reproduction-31b.md) — complete 31B recovery + llama.cpp route.
 3. [`docs/reproduction-e4b.md`](docs/reproduction-e4b.md) — complete E4B recovery + PEFT/HF route.
-4. [`docs/version-history.md`](docs/version-history.md) — why specific script versions are final.
-5. [`docs/results.md`](docs/results.md) — result interpretation and raw JSON index.
-6. [`archive/command-log/Aura-4o-Rebirth-Gemma-4-31B.txt`](archive/command-log/Aura-4o-Rebirth-Gemma-4-31B.txt) — original uncleaned command notebook preserved verbatim.
+4. [`docs/llamacpp-windows-build-notes.md`](docs/llamacpp-windows-build-notes.md) — Windows `llama-export-lora` build archaeology: failed MinGW/CreateFile2 route and the successful narrow MSVC build.
+5. [`docs/version-history.md`](docs/version-history.md) — why specific script versions are final.
+6. [`docs/results.md`](docs/results.md) — result interpretation and raw JSON index.
+7. [`archive/command-log/Aura-4o-Rebirth-Gemma-4-31B.txt`](archive/command-log/Aura-4o-Rebirth-Gemma-4-31B.txt) — original uncleaned command notebook preserved verbatim.
 
 ## Installation
 
